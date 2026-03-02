@@ -1,0 +1,45 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2024-05-20T10:15:30.000Z",
+  "run": {
+    "runId": "d74e077d-ca7d-4886-8d1e-84b2c1f9d6a3"
+  },
+  "job": {
+    "namespace": "retail_analytics",
+    "name": "clean_customer_data"
+  },
+  "inputs": [
+    {
+      "namespace": "s3://my-bucket",
+      "name": "raw/customers.csv",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/OpenLineage/OpenLineage/blob/v1-0-0/client-python",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            { "name": "id", "type": "INT" },
+            { "name": "name", "type": "STRING" }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "postgres://prod-db:5432",
+      "name": "public.dim_customers",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/OpenLineage/OpenLineage/blob/v1-0-0/client-python",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-0-0/SchemaDatasetFacet.json",
+          "fields": [
+            { "name": "customer_id", "type": "INT" },
+            { "name": "full_name", "type": "STRING" },
+            { "name": "last_updated", "type": "TIMESTAMP" }
+          ]
+        }
+      }
+    }
+  ],
+  "producer": "https://github.com/OpenLineage/OpenLineage/blob/v1-0-0/client-python"
+}
